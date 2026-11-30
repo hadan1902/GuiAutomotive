@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1018">
+  <meta name="description" content="Portfólio profissional de Gui Automotive — mecânica automotiva, manutenção e diagnóstico.">
+  <title>Gui Automotive | Portfólio</title>
+  <style>
+    :root {
+      --bg: #090d13;
+      --panel: #111923;
+      --panel-2: #151f2b;
+      --line: rgba(176, 196, 218, .14);
+      --text: #f3f6fa;
+      --muted: #a6b2c1;
+      --blue: #49a6ff;
+      --blue-2: #1677d2;
+      --green: #20c878;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background:
+        radial-gradient(ellipse at 82% 0%, rgba(35, 112, 183, .17), transparent 35%),
+        radial-gradient(ellipse at 0% 45%, rgba(29, 77, 124, .10), transparent 34%),
+        var(--bg);
+      color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: auto; }
+    .topbar { position: sticky; top: 0; z-index: 10; background: rgba(9,13,19,.86); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-weight: 850; letter-spacing: .08em; font-size: 1rem; }
+    .brand span { color: var(--blue); }
+    .navlinks { display: flex; gap: 26px; color: var(--muted); font-size: .9rem; }
+    .navlinks a:hover { color: var(--text); }
+    .nav-cta { border: 1px solid rgba(73,166,255,.45); color: #cfe8ff; padding: 9px 15px; border-radius: 8px; font-size: .88rem; }
+    .hero { padding: 84px 0 74px; display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 54px; }
+    .eyebrow { color: var(--blue); font-size: .78rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    h1 { font-size: clamp(2.6rem, 6vw, 4.8rem); line-height: 1.04; letter-spacing: -.055em; margin: 17px 0 20px; }
+    h1 span { color: var(--blue); }
+    .lead { color: var(--muted); font-size: 1.08rem; max-width: 620px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 9px; padding: 13px 18px; border-radius: 9px; font-weight: 750; font-size: .93rem; transition: .2s; }
+    .btn-primary { background: var(--blue-2); color: white; box-shadow: 0 8px 28px rgba(22,119,210,.23); }
+    .btn-primary:hover { transform: translateY(-2px); background: #2589e7; }
+    .btn-outline { border: 1px solid var(--line); color: var(--text); background: rgba(255,255,255,.02); }
+    .btn-outline:hover { border-color: var(--blue); }
+    .portrait-card { position: relative; padding: 12px; background: linear-gradient(145deg, rgba(73,166,255,.35), rgba(255,255,255,.03) 45%, rgba(73,166,255,.1)); border: 1px solid rgba(73,166,255,.3); border-radius: 22px; box-shadow: 0 28px 80px rgba(0,0,0,.35); }
+    .portrait { height: 520px; border-radius: 14px; overflow: hidden; background: #101720; }
+    .portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 48%; }
+    .photo-note { display: none; }
+    section { padding: 70px 0; border-top: 1px solid var(--line); }
+    .section-head { max-width: 680px; margin-bottom: 30px; }
+    .section-head h2 { font-size: clamp(1.8rem, 4vw, 2.55rem); letter-spacing: -.04em; margin: 8px 0 10px; }
+    .section-head p { color: var(--muted); margin: 0; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .panel { background: linear-gradient(145deg, rgba(21,31,43,.92), rgba(15,23,33,.92)); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+    .panel h3 { margin: 0 0 10px; font-size: 1.05rem; }
+    .panel p { margin: 0; color: var(--muted); }
+    .skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }
+    .skill { padding: 19px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; min-height: 104px; }
+    .skill .symbol { color: var(--blue); font-size: 1.15rem; margin-bottom: 10px; }
+    .skill strong { font-size: .92rem; }
+    .experience { border-left: 2px solid rgba(73,166,255,.55); padding: 4px 0 4px 24px; margin-left: 7px; }
+    .experience h3 { margin: 0 0 5px; }
+    .experience .meta { color: var(--blue); font-size: .86rem; font-weight: 700; margin-bottom: 12px; }
+    .experience p, .experience li { color: var(--muted); }
+    .experience ul { padding-left: 20px; margin-bottom: 0; }
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .gallery-item { min-height: 170px; border-radius: 12px; border: 1px dashed rgba(130,166,203,.35); background: linear-gradient(135deg, #172433, #101720); display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px; color: #a9b8c9; }
+    .contact { background: linear-gradient(120deg, rgba(22,119,210,.16), rgba(17,25,35,.5)); border: 1px solid rgba(73,166,255,.24); border-radius: 18px; padding: 34px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .contact h2 { font-size: 2rem; margin: 0 0 8px; }
+    .contact p { color: var(--muted); margin: 0; }
+    footer { padding: 28px 0 38px; color: #77879a; font-size: .82rem; display: flex; justify-content: space-between; gap: 20px; }
+    .hint { color: #8da0b5; font-size: .83rem; }
+    @media (max-width: 760px) {
+      .navlinks { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 58px 0; gap: 34px; }
+      .portrait { height: 440px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .skills { grid-template-columns: repeat(2, 1fr); }
+      .gallery { grid-template-columns: 1fr; }
+      .contact { align-items: flex-start; flex-direction: column; }
+      footer { flex-direction: column; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 15mm; }
+      :root { --bg: #fff; --panel: #fff; --panel-2: #fff; --text: #111827; --muted: #374151; --line: #d1d5db; --blue: #145da0; --blue-2: #145da0; }
+      body { background: #fff !important; color: #111827 !important; font-size: 10.5pt; }
+      .topbar, .actions, .nav-cta, footer, .photo-note { display: none !important; }
+      .wrap { width: 100%; max-width: none; }
+      .hero { display: block; padding: 0 0 18px; }
+      .hero > div:first-child { width: 100%; }
+      .hero > div:nth-child(2) { display: none; }
+      h1 { font-size: 25pt; margin: 8px 0 10px; }
+      .lead { font-size: 10.5pt; color: #374151 !important; }
+      section { padding: 18px 0; border-top: 1px solid #d1d5db; break-inside: avoid; }
+      .section-head { margin-bottom: 12px; }
+      .section-head h2 { font-size: 17pt; margin: 3px 0 5px; }
+      .section-head p, .panel p, .experience p, .experience li { color: #374151 !important; }
+      .about-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .panel, .skill { background: #fff !important; border: 1px solid #d1d5db; padding: 12px; }
+      .skills { grid-template-columns: repeat(4, 1fr); gap: 7px; }
+      .skill { min-height: auto; }
+      .skill .symbol { display: none; }
+      .skill strong { font-size: 9pt; }
+      .experience { border-left: 2px solid #145da0; }
+      .contact { background: #fff !important; border: 1px solid #d1d5db; padding: 16px; }
+      .contact h2 { font-size: 17pt; }
+      .contact p { color: #374151 !important; }
+      a { color: #111827 !important; }
+      .eyebrow { color: #145da0 !important; }
+    }
+
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="wrap">
+      <a class="brand" href="#inicio">GUI <span>AUTOMOTIVE</span></a>
+      <div class="navlinks">
+        <a href="#sobre">Sobre</a><a href="#habilidades">Habilidades</a><a href="#experiencia">Experiência</a><a href="#contato">Contato</a>
+      </div>
+      <a class="nav-cta" href="#" onclick="window.print(); return false;">Baixar currículo PDF ↓</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap hero" id="inicio">
+      <div>
+        <div class="eyebrow">Portfólio profissional • Mecânica automotiva</div>
+        <h1>Conhecimento técnico.<br><span>Trabalho bem feito.</span></h1>
+        <p class="lead">Sou Guilherme, auxiliar de mecanico com 1 ano de experiência prática em manutenção automotiva de veículos leves. Estou em busca de uma oportunidade para contribuir com a equipe da SmartCar e continuar evoluindo tecnicamente.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://wa.me/5513988764454?text=Ol%C3%A1%2C%20Gui!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener">▣ WhatsApp</a>
+          <a class="btn btn-outline" href="#experiencia">Ver experiência ↓</a>
+          <button class="btn btn-outline" type="button" onclick="window.print()">Baixar currículo em PDF ↓</button>
+        </div>
+        <p class="hint" style="margin-top:18px">Peruibe - São Paulo</p>
+      </div>
+      <div>
+        <div class="portrait-card">
+          <div class="portrait">
+            <img src="20260929_120129 (2).webp" alt="Foto de perfil de Guilherme">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="sobre">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">01 / Apresentação</div>
+          <h2>Sobre mim</h2>
+          <p>Experiência prática de 1 ano em oficina, atenção aos detalhes e interesse por diagnóstico e resolução de problemas automotivos.</p>
+        </div>
+        <div class="about-grid">
+          <div class="panel">
+            <h3>Perfil profissional</h3>
+            <p>Atuação em serviços de manutenção preventiva e corretiva de veículos leves, com vivência em diferentes sistemas mecânicos. Valorizo organização, aprendizado contínuo e execução cuidadosa dos serviços.</p>
+          </div>
+          <div class="panel">
+            <h3>Objetivo</h3>
+            <p>Integrar a equipe da SmartCar, aplicar meus conhecimentos técnicos e ampliar minha experiência em diagnóstico, manutenção e novas tecnologias automotivas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="habilidades">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">02 / Conhecimentos</div>
+          <h2>Áreas de atuação</h2>
+          <p>Conhecimentos e serviços com os quais tenho experiência prática.</p>
+        </div>
+   
+<div class="skills">
+  <div class="skill">
+    <div class="symbol">◉</div>
+    <strong>Suspensão e freios</strong>
+  </div>
+  <div class="skill">
+    <div class="symbol">⌘</div>
+    <strong>Scanner automotivo</strong>
+  </div>
+  <div class="skill">
+    <div class="symbol">♨</div>
+    <strong>Sistema de arrefecimento</strong>
+  </div>
+  <div class="skill">
+    <div class="symbol">▤</div>
+    <strong>Troca de junta do cabeçote</strong>
+  </div>
+  <div class="skill">
+    <div class="symbol">ϟ</div>
+    <strong>Testes elétricos básicos</strong>
+  </div>
+  <div class="skill">
+    <div class="symbol">🔧</div>
+    <strong>Manutenção preventiva e corretiva</strong>
+  </div>
+</div>
+
+        
+    </section>
+
+
+<section id="experiencia">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">03 / Trajetória</div>
+      <h2>Experiência profissional</h2>
+      <p>Experiência prática em manutenção preventiva e corretiva de veículos leves, com atuação em diferentes sistemas automotivos.</p>
+    </div>
+
+    <div class="experience">
+      <h3>Oficina mecânica — Mecânica automotiva</h3>
+      <div class="meta">Desde 12/09/2025</div>
+
+      <p>Atuação em serviços de manutenção e substituição de componentes, incluindo:</p>
+
+      <h4>Suspensão e direção</h4>
+      <ul>
+        <li>Substituição de amortecedores e batentes;</li>
+        <li>Substituição de pivôs e bieletas;</li>
+        <li>Substituição de bandejas de suspensão;</li>
+        <li>Inspeção de componentes da suspensão.</li>
+      </ul>
+
+      <h4>Freios</h4>
+      <ul>
+        <li>Substituição de componentes do sistema de freios;</li>
+        <li>Substituição de pastilhas e outros componentes de freio;</li>
+        <li>Troca e manutenção do fluido de freio.</li>
+      </ul>
+
+      <h4>Alimentação de combustível</h4>
+      <ul>
+        <li>Substituição de bombas de combustível;</li>
+        <li>Realização de testes de pressão do sistema de combustível.</li>
+      </ul>
+
+      <h4>Arrefecimento</h4>
+      <ul>
+        <li>Manutenção do sistema de arrefecimento;</li>
+        <li>Inspeção de mangueiras, conexões e componentes;</li>
+        <li>Verificação de vazamentos e nível do líquido de arrefecimento.</li>
+      </ul>
+
+      <h4>Manutenção preventiva</h4>
+      <ul>
+        <li>Troca de óleo lubrificante do motor;</li>
+        <li>Substituição de filtros de óleo e ar;</li>
+        <li>Inspeção geral de itens de manutenção periódica.</li>
+      </ul>
+
+      <h4>Diagnóstico e testes</h4>
+      <ul>
+        <li>Utilização de scanner automotivo para leitura de códigos de falha;</li>
+        <li>Realização de testes elétricos básicos;</li>
+      </ul>
+
+      <h4>Motor</h4>
+   <ul>
+  <li>Substituição da junta do cabeçote;</li>
+  <li>Substituição de tuchos hidráulicos;</li>
+  <li>Montagem e desmontagem de componentes do motor.</li>
+</ul>
+    </div>
+  </div>
+</section>
+
+
+    <section id="contato">
+      <div class="wrap">
+        <div class="contact">
+          <div>
+            <div class="eyebrow">05 / Contato</div>
+            <h2>Vamos conversar?</h2>
+            <p>Estou disponível para conversar sobre oportunidades na área de mecânica automotiva.</p>
+            <p class="hint" style="margin-top:10px">E-mail: Vipgui3@gmail.com · Telefone: (13) 988764454· Idade: 21 anos</p>
+          </div>
+          <div class="actions" style="margin:0">
+            <a class="btn btn-primary" href="https://wa.me/5513988764454?text=Ol%C3%A1%2C%20Gui!%20Gostaria%20de%20falar%20sobre%20uma%20oportunidade." target="_blank" rel="noopener">Chamar no WhatsApp ↗</a>
+            <a class="btn btn-outline" href="mailto:Vipgui3@gmail.com">Enviar e-mail ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© <span id="year"></span> Gui Automotive — Portfólio profissional</span>
+    <span>Feito para apresentar experiência, conhecimento e iniciativa.</span>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
